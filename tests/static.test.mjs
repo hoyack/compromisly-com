@@ -27,6 +27,7 @@ for (const file of pages) {
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, `${rel}: one h1`);
   assert.match(html, /© <span data-year>2026<\/span> Hoyack\. All rights reserved\./, `${rel}: Hoyack footer`);
   assert.match(html, /Not legal advice\. Compromisly is not a law firm\./, `${rel}: legal boundary`);
+  assert.match(html, /<script defer data-domain="compromisly\.com" src="https:\/\/plausible\.io\/js\/script\.js"><\/script>/, `${rel}: Plausible analytics`);
   for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = m[1].split('#')[0].split('?')[0];
     if (!url || /^(https?:|mailto:|tel:|data:)/.test(url)) continue;
@@ -50,17 +51,42 @@ assert.ok((home.match(/class="script-card"/g) || []).length >= 3, 'expected thre
 const checklist = await readFile(path.join(root, 'checklist/index.html'), 'utf8');
 assert.match(checklist, /name="compromisly-checklist"/);
 assert.match(checklist, /method="POST"/);
-assert.match(checklist, /data-netlify="true"/);
-assert.match(checklist, /netlify-honeypot="bot-field"/);
-assert.match(checklist, /name="form-name" value="compromisly-checklist"/);
+assert.match(checklist, /action="https:\/\/formsubmit\.co\/hello@hoyack\.com"/);
+assert.doesNotMatch(checklist, /data-netlify|netlify-honeypot|name="form-name"/, 'FormSubmit path must not retain Netlify-only attributes');
 assert.match(checklist, /name="source" value="compromisly"/);
 assert.match(checklist, /name="offer" value="free-negotiation-prep-checklist"/);
-assert.match(checklist, /action="\/checklist\/thanks\/"/);
+assert.match(checklist, /name="_subject" value="Compromisly checklist request"/);
+assert.match(checklist, /name="_next" value="https:\/\/compromisly\.com\/checklist\/thanks\/\?submitted=1"/);
+assert.match(checklist, /name="_honey"/);
+assert.match(checklist, /name="bot-field"/);
 assert.match(checklist, /name="privacy-consent"/);
 
-for (const required of ['README.md', '.env.example', 'netlify.toml', 'robots.txt', 'sitemap.xml', 'scripts/build.mjs', 'docs/CONCEPT.md', 'docs/CRO.md', 'docs/CONTENT-LOOP.md', 'docs/DEPLOYMENT.md', 'docs/ANALYTICS.md', 'docs/ASSET-PROVENANCE.md']) await stat(path.join(root, required));
+const thanks = await readFile(path.join(root, 'checklist/thanks/index.html'), 'utf8');
+assert.match(thanks, /data-conversion-view="checklist_requested" data-conversion-param="submitted"/, 'thank-you view must declare a guarded authoritative conversion');
+const clientScript = await readFile(path.join(root, 'scripts/main.js'), 'utf8');
+assert.match(clientScript, /window\.plausible=window\.plausible\|\|function/, 'analytics queue must exist before custom events');
+assert.match(clientScript, /new URLSearchParams\(location\.search\)/, 'view conversions must require the form-success query marker');
+
+const privacy = await readFile(path.join(root, 'privacy/index.html'), 'utf8');
+assert.match(privacy, /FormSubmit/, 'privacy notice must name the form processor');
+assert.match(privacy, /Plausible/, 'privacy notice must name the analytics provider');
+
+for (const required of ['README.md', '.env.example', 'netlify.toml', 'robots.txt', 'sitemap.xml', 'scripts/build.mjs', 'docs/CONCEPT.md', 'docs/CRO.md', 'docs/REVENUE.md', 'docs/CONTENT-LOOP.md', 'docs/DEPLOYMENT.md', 'docs/ANALYTICS.md', 'docs/ASSET-PROVENANCE.md']) await stat(path.join(root, required));
+const cro = await readFile(path.join(root, 'docs/CRO.md'), 'utf8');
+assert.match(cro, /Growth\/Revenue Operations/, 'CRO brief must name the lead-response owner');
+assert.match(cro, /one business day/, 'CRO brief must define the first-touch SLA');
+assert.match(cro, /`checklist_submit`.*`checklist_requested`/s, 'CRO brief must map intent to the authoritative conversion');
+const analytics = await readFile(path.join(root, 'docs/ANALYTICS.md'), 'utf8');
+assert.match(analytics, /Plausible is active/, 'analytics runbook must reflect production instrumentation');
+assert.match(analytics, /FormSubmit/, 'analytics runbook must reflect the production form path');
+const architecture = await readFile(path.join(root, 'docs/ARCHITECTURE.md'), 'utf8');
+assert.doesNotMatch(architecture, /Netlify Forms/, 'architecture must not claim the retired form path');
+const readme = await readFile(path.join(root, 'README.md'), 'utf8');
+assert.doesNotMatch(readme, /uses Netlify Forms/, 'README must not claim the retired form path');
+
 const netlify = await readFile(path.join(root, 'netlify.toml'), 'utf8');
 assert.match(netlify, /publish = "dist"/, 'Netlify must publish isolated dist');
+assert.match(netlify, /form-action 'self' https:\/\/formsubmit\.co/, 'CSP must permit the production form endpoint');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 assert.equal(pkg.scripts.build, 'node scripts/build.mjs', 'production build command');
 assert.match(pkg.scripts['test:all'], /npm run build/, 'full suite must build the publish artifact');

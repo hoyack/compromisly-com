@@ -14,7 +14,7 @@ npm run test:all
 
 ## Architecture
 
-Plain semantic HTML, shared CSS and minimal JavaScript. `npm run build` creates an isolated `dist/` artifact; Netlify publishes only that directory. The checklist uses Netlify Forms with a honeypot and explicit consent. No secrets are required. `PUBLIC_ANALYTICS_DOMAIN` is a name-only deployment placeholder; analytics is not enabled until the approved provider snippet is deployed and verified.
+Plain semantic HTML, shared CSS and minimal JavaScript. `npm run build` creates an isolated `dist/` artifact; Netlify publishes only that directory. The production checklist uses FormSubmit with two honeypot fields and explicit consent. Plausible is enabled with the public site domain only; no secrets are required.
 
 ## Boundaries
 

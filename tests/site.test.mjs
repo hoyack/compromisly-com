@@ -89,6 +89,20 @@ try {
   for (const id of ['name', 'email', 'role', 'privacy-consent']) assert.ok(await form.locator(`#${id}`).count(), `missing ${id}`);
   assert.equal(await form.locator('input[name="source"]').getAttribute('value'), 'compromisly');
   assert.equal(await form.locator('input[name="offer"]').getAttribute('value'), 'free-negotiation-prep-checklist');
+  await form.close();
+
+  const analytics = await browser.newPage();
+  await analytics.addInitScript(() => { window.__plausibleEvents = []; });
+  await analytics.route('https://plausible.io/js/script.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: 'window.plausible=(event)=>window.__plausibleEvents.push(event);',
+  }));
+  await analytics.goto(base + '/checklist/thanks/', { waitUntil: 'networkidle' });
+  assert.equal(await analytics.evaluate(() => window.__plausibleEvents.includes('checklist_requested')), false, 'direct thank-you view is not a conversion');
+  await analytics.goto(base + '/checklist/thanks/?submitted=1', { waitUntil: 'networkidle' });
+  assert.equal(await analytics.evaluate(() => window.__plausibleEvents.filter(event => event === 'checklist_requested').length), 1, 'form-success marker emits one authoritative conversion');
+  assert.equal(new URL(analytics.url()).search, '', 'form-success marker is removed after tracking to prevent refresh duplicates');
+  await analytics.close();
 } finally {
   await browser.close();
   if (localServer) await new Promise((accept, reject) => localServer.close(error => error ? reject(error) : accept()));

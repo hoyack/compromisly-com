@@ -1,19 +1,28 @@
-# Netlify deployment and rollback runbook
+# Static edge deployment and rollback runbook
 
-## Preflight
-1. Review and approve the feature PR; keep it unmerged until CMO, CRO, and CTO gates are recorded.
-2. Run `npm ci && npm run validate && npm run test:static` and Playwright against a preview.
-3. Snapshot apex, `www`, MX, TXT, DKIM, and DMARC records. Never replace mail records.
+## Prerequisites
+- Approved PR and known commit SHA
+- Clean `npm ci && npm run test:all`
+- DNS snapshot for apex, `www`, MX, TXT, DKIM, and DMARC
+- Approved analytics domain and lead inbox
 
-## Deploy
-1. Import `hoyack/compromisly-com` into Netlify with build command `npm run build` and publish directory `dist`.
-2. Deploy a branch preview; test every route, headers, 404 behavior, form attributes, and mobile/desktop rendering.
-3. Submit the checklist form through the preview or production UI. Verify Netlify records the submission and the intended delivery route works.
-4. Configure apex and `www` only after DNS approval. Preserve MX/TXT/DKIM/DMARC.
-5. Verify HTTP→HTTPS, trusted TLS, apex/www canonical behavior, security headers, robots, sitemap, and analytics.
+## Build
+Run `npm ci && npm run test:all`. Deploy only `dist/`; never publish the repository root.
 
-## Monitoring
-Monitor HTTPS availability and certificate expiry every five minutes; test the form monthly and after any configuration change. Alert the site owner on two consecutive failures.
+## Netlify path
+1. Import `hoyack/compromisly-com` with build command `npm run build` and publish directory `dist`.
+2. Deploy the feature branch preview and verify all routes, headers, 404 behavior, assets, mobile/desktop rendering, and the external FormSubmit action.
+3. Configure apex and `www` only after DNS approval. Preserve MX/TXT/DKIM/DMARC.
+
+## K3s static-edge fallback
+Package the verified `dist/` directory, record its SHA-256, and deploy it as an immutable static revision. Preserve the prior revision for rollback. Do not rewrite DNS mail records.
+
+## Production verification
+1. Verify apex and `www` HTTPS, canonical redirects, and certificate trust.
+2. Verify every route has its expected H1 and distinct body; CSS and JavaScript return correct content types rather than an HTML fallback.
+3. Confirm the Plausible script/domain and CSP on sampled routes. Register the site in the dashboard and verify one pageview/event.
+4. Submit one controlled checklist request. Confirm FormSubmit activation, `/checklist/thanks/` redirect, inbox delivery to `hello@hoyack.com`, source/offer tags, and both honeypots.
+5. Confirm uptime/TLS monitoring, record screenshots, and attach evidence to the owning issue.
 
 ## Rollback
-Record the known-good deploy ID. In Netlify, publish the prior deploy, verify the homepage and form route, then revert DNS only if the platform rollback cannot recover service. Preserve the DNS snapshot and incident evidence.
+Record the known-good deploy ID or K3s revision. Republish the prior Netlify deploy or roll back the static workload, then re-run route, asset, analytics, form, and HTTPS checks. Revert DNS only if platform rollback cannot recover service; preserve the DNS snapshot and incident evidence.
