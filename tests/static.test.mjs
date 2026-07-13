@@ -63,4 +63,8 @@ const netlify = await readFile(path.join(root, 'netlify.toml'), 'utf8');
 assert.match(netlify, /publish = "dist"/, 'Netlify must publish isolated dist');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 assert.equal(pkg.scripts.build, 'node scripts/build.mjs', 'production build command');
+assert.match(pkg.scripts['test:all'], /npm run build/, 'full suite must build the publish artifact');
+assert.match(pkg.scripts['test:all'], /SITE_DIR=dist npm test/, 'full suite must browser-test dist without an external server');
+const workflow = await readFile(path.join(root, '.github/workflows/validate.yml'), 'utf8');
+assert.match(workflow, /run: npm run test:all/, 'CI must execute the complete browser suite');
 console.log(`Static validation passed for ${pages.length} pages, locked copy, form, legal boundary, links, deploy isolation, and handoff docs.`);

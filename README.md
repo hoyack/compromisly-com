@@ -2,22 +2,15 @@
 
 Production-ready static MVP for [compromisly.com](https://compromisly.com): negotiation-prep scripts, checklists, and workshop inquiry routing for founders and managers.
 
-## Run
+## Run and verify
 
 ```bash
 npm ci
-npm run serve
+npx playwright install chromium
+npm run test:all
 ```
 
-In another shell:
-
-```bash
-npm run validate
-npm run test:static
-npm test
-```
-
-`npm test` expects the local server at `http://127.0.0.1:4173`; override with `BASE_URL` for a preview.
+`npm run test:all` builds the isolated `dist/` artifact, validates source HTML and static contracts, then starts an ephemeral local server and browser-tests the generated artifact. No manually started server is required. Use `npm run serve` for interactive local review, or set `BASE_URL` to test a deployed preview or production URL.
 
 ## Architecture
 
