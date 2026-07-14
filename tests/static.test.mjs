@@ -16,7 +16,7 @@ async function walk(dir) {
 }
 
 const pages = await walk(root);
-assert.ok(pages.length >= 11, 'expected complete route set');
+assert.ok(pages.length >= 12, 'expected complete route set including custom 404');
 const broken = [];
 for (const file of pages) {
   const html = await readFile(file, 'utf8');
@@ -71,6 +71,10 @@ const privacy = await readFile(path.join(root, 'privacy/index.html'), 'utf8');
 assert.match(privacy, /FormSubmit/, 'privacy notice must name the form processor');
 assert.match(privacy, /Plausible/, 'privacy notice must name the analytics provider');
 
+const notFound = await readFile(path.join(root, '404.html'), 'utf8');
+assert.match(notFound, /<meta name="robots" content="noindex,follow">/, '404 must be noindexed');
+assert.match(notFound, /<h1>That route did not make the agenda<\/h1>/, '404 must explain the missing route');
+
 for (const required of ['README.md', '.env.example', 'netlify.toml', 'robots.txt', 'sitemap.xml', 'scripts/build.mjs', 'docs/CONCEPT.md', 'docs/CRO.md', 'docs/REVENUE.md', 'docs/CONTENT-LOOP.md', 'docs/DEPLOYMENT.md', 'docs/ANALYTICS.md', 'docs/ASSET-PROVENANCE.md']) await stat(path.join(root, required));
 const cro = await readFile(path.join(root, 'docs/CRO.md'), 'utf8');
 assert.match(cro, /Growth\/Revenue Operations/, 'CRO brief must name the lead-response owner');
@@ -81,12 +85,18 @@ assert.match(analytics, /Plausible is active/, 'analytics runbook must reflect p
 assert.match(analytics, /FormSubmit/, 'analytics runbook must reflect the production form path');
 const architecture = await readFile(path.join(root, 'docs/ARCHITECTURE.md'), 'utf8');
 assert.doesNotMatch(architecture, /Netlify Forms/, 'architecture must not claim the retired form path');
+const deployment = await readFile(path.join(root, 'docs/DEPLOYMENT.md'), 'utf8');
+assert.match(deployment, /try_files \$uri \$uri\/ =404/, 'K3s runbook must reject unknown routes');
+assert.match(deployment, /error_page 404 \/404\.html/, 'K3s runbook must serve the custom 404');
 const readme = await readFile(path.join(root, 'README.md'), 'utf8');
 assert.doesNotMatch(readme, /uses Netlify Forms/, 'README must not claim the retired form path');
 
 const netlify = await readFile(path.join(root, 'netlify.toml'), 'utf8');
 assert.match(netlify, /publish = "dist"/, 'Netlify must publish isolated dist');
 assert.match(netlify, /form-action 'self' https:\/\/formsubmit\.co/, 'CSP must permit the production form endpoint');
+assert.match(netlify, /from = "\/\*"\s+to = "\/404\.html"\s+status = 404/, 'Netlify catch-all must return a real 404');
+const buildScript = await readFile(path.join(root, 'scripts/build.mjs'), 'utf8');
+assert.match(buildScript, /\['404\.html', '404\.html'\]/, 'deploy artifact must include the custom 404');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 assert.equal(pkg.scripts.build, 'node scripts/build.mjs', 'production build command');
 assert.match(pkg.scripts['test:all'], /npm run build/, 'full suite must build the publish artifact');

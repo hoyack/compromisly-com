@@ -40,7 +40,9 @@ async function startLocalServer() {
       response.writeHead(200, { 'content-type': contentTypes.get(extname(target)) || 'application/octet-stream' });
       response.end(body);
     } catch {
-      response.writeHead(404).end('Not found');
+      const body = await readFile(resolve(siteRoot, '404.html'));
+      response.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
+      response.end(body);
     }
   });
   await new Promise((accept, reject) => {
@@ -102,9 +104,15 @@ try {
   await analytics.goto(base + '/checklist/thanks/?submitted=1', { waitUntil: 'networkidle' });
   assert.equal(await analytics.evaluate(() => window.__plausibleEvents.filter(event => event === 'checklist_requested').length), 1, 'form-success marker emits one authoritative conversion');
   assert.equal(new URL(analytics.url()).search, '', 'form-success marker is removed after tracking to prevent refresh duplicates');
+
+  const notFoundResponse = await analytics.goto(base + '/definitely-not-a-route', { waitUntil: 'networkidle' });
+  assert.equal(notFoundResponse.status(), 404, 'unknown routes return 404');
+  assert.equal(await analytics.locator('h1').count(), 1, 'custom 404 has one h1');
+  assert.equal(await analytics.locator('h1').innerText(), 'That route did not make the agenda', 'custom 404 explains the missing route');
+  assert.equal(await analytics.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow', 'custom 404 is noindexed');
   await analytics.close();
 } finally {
   await browser.close();
   if (localServer) await new Promise((accept, reject) => localServer.close(error => error ? reject(error) : accept()));
 }
-console.log(`Verified ${routes.length} routes at desktop/mobile, menu, form controls, overflow, and zero console errors.`);
+console.log(`Verified ${routes.length} public routes at desktop/mobile, guarded conversion, custom 404, menu, form controls, overflow, and zero console errors.`);

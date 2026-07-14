@@ -15,11 +15,11 @@ Run `npm ci && npm run test:all`. Deploy only `dist/`; never publish the reposit
 3. Configure apex and `www` only after DNS approval. Preserve MX/TXT/DKIM/DMARC.
 
 ## K3s static-edge fallback
-Package the verified `dist/` directory, record its SHA-256, and deploy it as an immutable static revision. Preserve the prior revision for rollback. Do not rewrite DNS mail records.
+Package the verified `dist/` directory, record its SHA-256, and deploy it as an immutable static revision. Preserve the prior revision for rollback. Do not rewrite DNS mail records. Nginx must use `try_files $uri $uri/ =404` with `error_page 404 /404.html`; never rewrite unknown paths to `/index.html`.
 
 ## Production verification
 1. Verify apex and `www` HTTPS, canonical redirects, and certificate trust.
-2. Verify every route has its expected H1 and distinct body; CSS and JavaScript return correct content types rather than an HTML fallback.
+2. Verify every route has its expected H1 and distinct body; CSS and JavaScript return correct content types rather than an HTML fallback. A unique unknown route and source-only probes must return HTTP 404 with the noindexed custom page.
 3. Confirm the Plausible script/domain and CSP on sampled routes. Register the site in the dashboard and verify one pageview/event.
 4. Submit one controlled checklist request. Confirm FormSubmit activation, `/checklist/thanks/` redirect, inbox delivery to `hello@hoyack.com`, source/offer tags, and both honeypots.
 5. Confirm uptime/TLS monitoring, record screenshots, and attach evidence to the owning issue.

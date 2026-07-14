@@ -14,7 +14,7 @@ npm run test:all
 
 ## Architecture
 
-Plain semantic HTML, shared CSS and minimal JavaScript. `npm run build` creates an isolated `dist/` artifact; Netlify publishes only that directory. The production checklist uses FormSubmit with two honeypot fields and explicit consent. Plausible is enabled with the public site domain only; no secrets are required.
+Plain semantic HTML, shared CSS and minimal JavaScript. `npm run build` creates an isolated `dist/` artifact, including a noindexed custom 404; Netlify publishes only that directory and maps unknown routes to a real HTTP 404. K3s deployments must preserve the same semantics rather than fall back to the homepage. The production checklist uses FormSubmit with two honeypot fields and explicit consent. Plausible is enabled with the public site domain only; no secrets are required.
 
 ## Boundaries
 
