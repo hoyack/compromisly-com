@@ -94,6 +94,10 @@ try {
   await form.close();
 
   const analytics = await browser.newPage();
+  const sameOriginFailedResources = [];
+  analytics.on('requestfailed', request => {
+    if (new URL(request.url()).origin === new URL(base).origin) sameOriginFailedResources.push(request.url());
+  });
   await analytics.addInitScript(() => { window.__plausibleEvents = []; });
   await analytics.route('https://plausible.io/js/script.js', route => route.fulfill({
     contentType: 'application/javascript',
@@ -105,11 +109,14 @@ try {
   assert.equal(await analytics.evaluate(() => window.__plausibleEvents.filter(event => event === 'checklist_requested').length), 1, 'form-success marker emits one authoritative conversion');
   assert.equal(new URL(analytics.url()).search, '', 'form-success marker is removed after tracking to prevent refresh duplicates');
 
-  const notFoundResponse = await analytics.goto(base + '/definitely-not-a-route', { waitUntil: 'networkidle' });
-  assert.equal(notFoundResponse.status(), 404, 'unknown routes return 404');
-  assert.equal(await analytics.locator('h1').count(), 1, 'custom 404 has one h1');
+  const notFoundResponse = await analytics.goto(base + '/missing/nested/', { waitUntil: 'networkidle' });
+  assert.equal(notFoundResponse.status(), 404, 'deep unknown routes return 404');
+  assert.equal(await analytics.locator('h1').count(), 1, 'custom deep 404 has one h1');
   assert.equal(await analytics.locator('h1').innerText(), 'That route did not make the agenda', 'custom 404 explains the missing route');
   assert.equal(await analytics.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow', 'custom 404 is noindexed');
+  assert.equal(await analytics.locator('link[rel="stylesheet"]').getAttribute('href'), '/styles/main.css', 'custom 404 uses root-absolute stylesheet');
+  assert.equal(await analytics.locator('script[src="/scripts/main.js"]').count(), 1, 'custom 404 uses root-absolute script');
+  assert.deepEqual(sameOriginFailedResources, [], 'deep custom 404 has no failed same-origin resources');
   await analytics.close();
 } finally {
   await browser.close();
