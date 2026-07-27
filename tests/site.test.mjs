@@ -78,6 +78,7 @@ try {
     }
     assert.deepEqual(errors, [], `console errors ${viewport.width}: ${errors.join('; ')}`);
     await page.goto(base + '/', { waitUntil: 'networkidle' });
+    assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'), '/styles/main.css', `homepage stylesheet ${viewport.width}`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `no overflow ${viewport.width}`);
     await page.screenshot({ path: `artifacts/home-${viewport.width}.png`, fullPage: true });
     if (viewport.width < 500) {
