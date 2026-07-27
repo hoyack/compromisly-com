@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Generated output / local servers
+.netlify/
+coverage/
+*.log
+
+# Temporary screenshots / review artifacts
+screenshots/
