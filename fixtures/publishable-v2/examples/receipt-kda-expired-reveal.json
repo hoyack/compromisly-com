@@ -1,0 +1,51 @@
+{
+  "protocol": "cmp.protocol.v0.1",
+  "receiptId": "01996c2e-7a11-7000-a000-0000000000f1",
+  "receiptType": "no_deal",
+  "tableId": "01996c2e-7a11-7000-a000-000000000031",
+  "mechanism": "k_double_auction",
+  "mechanismParams": {
+    "k": "0.5"
+  },
+  "outcome": "expired",
+  "reasonCode": "CMP_EXPIRED_REVEAL_WINDOW",
+  "commitments": {
+    "A": "sha256:ac5cc770f5e99991bb653d0e750fa3b3750736d7603310cd7269bfe055c685ab",
+    "B": "sha256:3cead13c7e276c41a05fc7bf10485f2496b0ee15a54a0b04327f612d1682b58c"
+  },
+  "timedOutPartyIds": [
+    "B"
+  ],
+  "result": null,
+  "subject": "Upwork-style hourly rate for landing-page implementation",
+  "openedAt": "2026-09-19T18:00:00.000Z",
+  "deadline": "2026-09-19T19:00:00.000Z",
+  "issuedAt": "2026-09-19T19:00:00.000Z",
+  "settlementHooks": null,
+  "privacy": {
+    "reservationsIncluded": false,
+    "utilitiesIncluded": false,
+    "noncesIncluded": false,
+    "unrevealedCommitmentsPreserved": true
+  },
+  "limitations": [
+    "Myerson–Satterthwaite (1983): no bilateral-trade mechanism is simultaneously ex-post efficient, incentive-compatible, individually rational, and budget-balanced under private information. Compromisly applies a named mechanism to committed, announced constraints. It does not reveal or certify true reservations."
+  ],
+  "capabilityTier": "demo",
+  "reputationEligible": false,
+  "verificationMode": "demo_signed",
+  "verification": {
+    "alg": "ed25519-jcs-v1",
+    "keyId": "cmp-preview-demo-ed25519-3",
+    "publicKey": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "BMXfBL2NBmrfDwx3sZJs397S5LCfPSIfAt52MINxBLY"
+    },
+    "publicKeyHex": "04c5df04bd8d066adf0f0c77b1926cdfded2e4b09f3d221f02de7630837104b6",
+    "signature": "ed25519:TuFkCin6U2AFskWQoXYt5MKSGlPTi0gT9ECplEi0WrWXxMkHP-LAZhpg5dKKoPSHsxmAL5t1mUPmwYboar-OAA",
+    "signedOver": "jcs(receipt minus verification)",
+    "preview": true,
+    "productionTrusted": false
+  }
+}

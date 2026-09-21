@@ -1,0 +1,270 @@
+{
+  "protocol": "cmp.protocol.v0.1",
+  "kDoubleAuction": {
+    "commitPreimageA_jcs": "{\"blindingNonce\":\"4f8c1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7\",\"envelope\":{\"issue\":{\"currency\":\"USD\",\"kind\":\"unit_price\",\"scale\":2,\"unit\":\"USD_per_hour\"},\"quantity\":{\"max\":1,\"min\":1},\"reservation\":{\"amount\":\"95.00\"},\"role\":\"buyer\"},\"mechanism\":\"k_double_auction\",\"mechanismParams\":{\"k\":\"0.5\"},\"partyId\":\"A\",\"protocol\":\"cmp.protocol.v0.1\",\"tableId\":\"01996c2e-7a11-7000-a000-000000000001\"}",
+    "commitPreimageB_jcs": "{\"blindingNonce\":\"296bae70600af2a827336296874d325f09c70bd585be3c54afc2bbbbaea2c57e\",\"envelope\":{\"issue\":{\"currency\":\"USD\",\"kind\":\"unit_price\",\"scale\":2,\"unit\":\"USD_per_hour\"},\"quantity\":{\"max\":1,\"min\":1},\"reservation\":{\"amount\":\"70.00\"},\"role\":\"seller\"},\"mechanism\":\"k_double_auction\",\"mechanismParams\":{\"k\":\"0.5\"},\"partyId\":\"B\",\"protocol\":\"cmp.protocol.v0.1\",\"tableId\":\"01996c2e-7a11-7000-a000-000000000001\"}",
+    "commitmentA": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+    "commitmentB": "sha256:1abc36e3946aaaa24461cbf1d1a4ce9f370975dd6295e6407f58512e19489a80",
+    "commitA": {
+      "protocol": "cmp.protocol.v0.1",
+      "tableId": "01996c2e-7a11-7000-a000-000000000001",
+      "partyId": "A",
+      "mechanism": "k_double_auction",
+      "commitAlg": "sha256-jcs-v1",
+      "commitment": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+      "committedAt": "2026-09-19T18:05:00.000Z",
+      "expiresAt": "2026-09-19T19:00:00.000Z"
+    },
+    "commitB": {
+      "protocol": "cmp.protocol.v0.1",
+      "tableId": "01996c2e-7a11-7000-a000-000000000001",
+      "partyId": "B",
+      "mechanism": "k_double_auction",
+      "commitAlg": "sha256-jcs-v1",
+      "commitment": "sha256:1abc36e3946aaaa24461cbf1d1a4ce9f370975dd6295e6407f58512e19489a80",
+      "committedAt": "2026-09-19T18:06:00.000Z",
+      "expiresAt": "2026-09-19T19:00:00.000Z"
+    },
+    "revealA": {
+      "envelope": {
+        "role": "buyer",
+        "issue": {
+          "kind": "unit_price",
+          "unit": "USD_per_hour",
+          "currency": "USD",
+          "scale": 2
+        },
+        "reservation": {
+          "amount": "95.00"
+        },
+        "quantity": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "blindingNonce": "4f8c1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7"
+    },
+    "revealB": {
+      "envelope": {
+        "role": "seller",
+        "issue": {
+          "kind": "unit_price",
+          "unit": "USD_per_hour",
+          "currency": "USD",
+          "scale": 2
+        },
+        "reservation": {
+          "amount": "70.00"
+        },
+        "quantity": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "blindingNonce": "296bae70600af2a827336296874d325f09c70bd585be3c54afc2bbbbaea2c57e"
+    },
+    "receipt": {
+      "protocol": "cmp.protocol.v0.1",
+      "receiptId": "01996c2e-7a11-7000-a000-0000000000aa",
+      "receiptType": "settlement",
+      "tableId": "01996c2e-7a11-7000-a000-000000000001",
+      "mechanism": "k_double_auction",
+      "mechanismParams": {
+        "k": "0.5"
+      },
+      "outcome": "settled",
+      "reasonCode": "CMP_SETTLED",
+      "commitments": {
+        "A": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+        "B": "sha256:1abc36e3946aaaa24461cbf1d1a4ce9f370975dd6295e6407f58512e19489a80"
+      },
+      "result": {
+        "kind": "unit_price",
+        "currency": "USD",
+        "scale": 2,
+        "price": "82.50",
+        "unit": "USD_per_hour",
+        "quantity": 1,
+        "buyerPartyId": "A",
+        "sellerPartyId": "B"
+      },
+      "subject": "Upwork-style hourly rate for landing-page implementation",
+      "openedAt": "2026-09-19T18:00:00.000Z",
+      "deadline": "2026-09-19T19:00:00.000Z",
+      "issuedAt": "2026-09-19T18:11:00.500Z",
+      "settlementHooks": null,
+      "privacy": {
+        "reservationsIncluded": false,
+        "utilitiesIncluded": false,
+        "noncesIncluded": false
+      },
+      "verification": {
+        "alg": "ed25519-jcs-v1",
+        "keyId": "cmp-preview-demo-ed25519-3",
+        "publicKey": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "BMXfBL2NBmrfDwx3sZJs397S5LCfPSIfAt52MINxBLY"
+        },
+        "publicKeyHex": "04c5df04bd8d066adf0f0c77b1926cdfded2e4b09f3d221f02de7630837104b6",
+        "signature": "ed25519:-Gs0SlprspGziOcD0AWo6gdAlXR6br7N3jRdecQVO0rVyQXRNY-qf9wdk21XoVw9ExkwfKwzyRoMRSWfmjs4Cg",
+        "signedOver": "jcs(receipt minus verification)",
+        "preview": true,
+        "productionTrusted": false
+      },
+      "limitations": [
+        "Myerson–Satterthwaite (1983): no bilateral-trade mechanism is simultaneously ex-post efficient, incentive-compatible, individually rational, and budget-balanced under private information. Compromisly applies a named mechanism to committed, announced constraints. It does not reveal or certify true reservations."
+      ],
+      "capabilityTier": "demo",
+      "reputationEligible": false,
+      "verificationMode": "demo_signed"
+    }
+  },
+  "reasonCodes": [
+    {
+      "code": "CMP_SETTLED",
+      "http": 200,
+      "when": "Both reveals valid and mechanism produced a deal"
+    },
+    {
+      "code": "CMP_NO_OVERLAP",
+      "http": 200,
+      "when": "Valid reveals, no individually rational trade/package"
+    },
+    {
+      "code": "CMP_TEXT_REJECTED",
+      "http": 200,
+      "when": "Single-text: at least one reject vote"
+    },
+    {
+      "code": "CMP_EXPIRED_COMMIT_WINDOW",
+      "http": 200,
+      "when": "Deadline hit before both commitments"
+    },
+    {
+      "code": "CMP_EXPIRED_REVEAL_WINDOW",
+      "http": 200,
+      "when": "Deadline hit after seal before both reveals"
+    },
+    {
+      "code": "CMP_WITHDRAWN",
+      "http": 200,
+      "when": "Permitted withdrawal before seal"
+    },
+    {
+      "code": "CMP_ABORTED_PROTOCOL",
+      "http": 200,
+      "when": "Detectable protocol violation; no deal"
+    },
+    {
+      "code": "CMP_OK",
+      "http": 200,
+      "when": "Non-receipt success (status, verify valid)"
+    },
+    {
+      "code": "CMP_TABLE_NOT_FOUND",
+      "http": 404,
+      "when": "Unknown tableId"
+    },
+    {
+      "code": "CMP_RECEIPT_NOT_FOUND",
+      "http": 404,
+      "when": "Unknown receiptId"
+    },
+    {
+      "code": "CMP_INVALID_STATE",
+      "http": 409,
+      "when": "Operation not legal in current state"
+    },
+    {
+      "code": "CMP_COMMIT_WINDOW_CLOSED",
+      "http": 409,
+      "when": "Commit after window"
+    },
+    {
+      "code": "CMP_REVEAL_WINDOW_CLOSED",
+      "http": 409,
+      "when": "Reveal after window"
+    },
+    {
+      "code": "CMP_ALREADY_COMMITTED",
+      "http": 409,
+      "when": "Party already committed a different hash without idempotent replay"
+    },
+    {
+      "code": "CMP_COMMITMENT_MISMATCH",
+      "http": 422,
+      "when": "Reveal preimage does not rehash to commitment"
+    },
+    {
+      "code": "CMP_ENVELOPE_SCHEMA",
+      "http": 422,
+      "when": "Envelope fails schema or mechanism constraints"
+    },
+    {
+      "code": "CMP_ROLE_MISMATCH",
+      "http": 422,
+      "when": "Buyer/seller roles collide or missing"
+    },
+    {
+      "code": "CMP_UNSUPPORTED_VERSION",
+      "http": 422,
+      "when": "protocol field not cmp.protocol.v0.1"
+    },
+    {
+      "code": "CMP_PAYLOAD_TOO_LARGE",
+      "http": 413,
+      "when": "Over size limits"
+    },
+    {
+      "code": "CMP_UNTRUSTED_TEXT_REJECTED",
+      "http": 422,
+      "when": "Counterpart text failed isolation checks"
+    },
+    {
+      "code": "CMP_IDEM_REUSE",
+      "http": 409,
+      "when": "Idempotency-Key reused with different body"
+    },
+    {
+      "code": "CMP_REPLAY",
+      "http": 409,
+      "when": "Stale/replayed request id or nonce"
+    },
+    {
+      "code": "CMP_UNAUTHORIZED",
+      "http": 401,
+      "when": "Missing/invalid credentials"
+    },
+    {
+      "code": "CMP_SCOPE_DENIED",
+      "http": 403,
+      "when": "Token lacks required scope"
+    },
+    {
+      "code": "CMP_PRINCIPAL_MISMATCH",
+      "http": 403,
+      "when": "Delegate not acting for this party"
+    },
+    {
+      "code": "CMP_KEY_UNKNOWN",
+      "http": 422,
+      "when": "Receipt keyId not in preview/production key set"
+    },
+    {
+      "code": "CMP_SIG_INVALID",
+      "http": 422,
+      "when": "Signature failed"
+    },
+    {
+      "code": "CMP_NOT_IMPLEMENTED_LIVE",
+      "http": 501,
+      "when": "Preview stub; live engine not offered"
+    },
+    {
+      "code": "CMP_PREVIEW_ONLY",
+      "http": 400,
+      "when": "Caller asked for a production guarantee the preview cannot give"
+    }
+  ]
+}

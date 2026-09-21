@@ -1,0 +1,22 @@
+{
+  "sourceSHA256": "0df3b5731adba221ea016f18555c4775aee315eb04566a6d4e2201b7feaba769",
+  "approvalCommentId": "95b324e9-8e14-4a95-abba-0dba8da34ceb",
+  "slot": "OG/social only",
+  "crop": [
+    0,
+    0,
+    1024,
+    576
+  ],
+  "path": "assets/a2a/og-social.jpg",
+  "width": 1024,
+  "height": 576,
+  "bytes": 17575,
+  "sha256": "46b7440e6d21780c15ab24af2e99a917b89f03cf9ff31491643b59974e0e069f",
+  "pillow": "12.3.0",
+  "format": "JPEG",
+  "quality": 90,
+  "progressive": true,
+  "retouch": false,
+  "alt": "A blank slip beside two small abstract geometric tokens."
+}

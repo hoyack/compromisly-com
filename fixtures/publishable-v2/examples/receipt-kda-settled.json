@@ -1,0 +1,56 @@
+{
+  "protocol": "cmp.protocol.v0.1",
+  "receiptId": "01996c2e-7a11-7000-a000-0000000000aa",
+  "receiptType": "settlement",
+  "tableId": "01996c2e-7a11-7000-a000-000000000001",
+  "mechanism": "k_double_auction",
+  "mechanismParams": {
+    "k": "0.5"
+  },
+  "outcome": "settled",
+  "reasonCode": "CMP_SETTLED",
+  "commitments": {
+    "A": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+    "B": "sha256:1abc36e3946aaaa24461cbf1d1a4ce9f370975dd6295e6407f58512e19489a80"
+  },
+  "result": {
+    "kind": "unit_price",
+    "currency": "USD",
+    "scale": 2,
+    "price": "82.50",
+    "unit": "USD_per_hour",
+    "quantity": 1,
+    "buyerPartyId": "A",
+    "sellerPartyId": "B"
+  },
+  "subject": "Upwork-style hourly rate for landing-page implementation",
+  "openedAt": "2026-09-19T18:00:00.000Z",
+  "deadline": "2026-09-19T19:00:00.000Z",
+  "issuedAt": "2026-09-19T18:11:00.500Z",
+  "settlementHooks": null,
+  "privacy": {
+    "reservationsIncluded": false,
+    "utilitiesIncluded": false,
+    "noncesIncluded": false
+  },
+  "verification": {
+    "alg": "ed25519-jcs-v1",
+    "keyId": "cmp-preview-demo-ed25519-3",
+    "publicKey": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "BMXfBL2NBmrfDwx3sZJs397S5LCfPSIfAt52MINxBLY"
+    },
+    "publicKeyHex": "04c5df04bd8d066adf0f0c77b1926cdfded2e4b09f3d221f02de7630837104b6",
+    "signature": "ed25519:-Gs0SlprspGziOcD0AWo6gdAlXR6br7N3jRdecQVO0rVyQXRNY-qf9wdk21XoVw9ExkwfKwzyRoMRSWfmjs4Cg",
+    "signedOver": "jcs(receipt minus verification)",
+    "preview": true,
+    "productionTrusted": false
+  },
+  "limitations": [
+    "Myerson–Satterthwaite (1983): no bilateral-trade mechanism is simultaneously ex-post efficient, incentive-compatible, individually rational, and budget-balanced under private information. Compromisly applies a named mechanism to committed, announced constraints. It does not reveal or certify true reservations."
+  ],
+  "capabilityTier": "demo",
+  "reputationEligible": false,
+  "verificationMode": "demo_signed"
+}

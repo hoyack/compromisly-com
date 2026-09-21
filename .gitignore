@@ -7,3 +7,10 @@ test-results/
 .env.*
 !.env.example
 .DS_Store
+.generated/
+__pycache__/
+# Private issue references and interrupted-run state stay local.
+docs/contracts/
+docs/HOY-296-READINESS.md
+docs/HOY-296-PROTOCOL-AUDIT.json
+docs/HOY-296-PUBLISHABLE-V1-AUDIT.json

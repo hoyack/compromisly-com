@@ -1,0 +1,28 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'
+  Cache-Control: public, max-age=0, must-revalidate
+/.well-known/agent-card.json
+  Content-Type: application/a2a+json; charset=utf-8
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/openapi.json
+  Content-Type: application/json; charset=utf-8
+/openapi.yaml
+  Content-Type: application/yaml; charset=utf-8
+/schemas/*
+  Content-Type: application/schema+json; charset=utf-8
+/examples/*
+  Content-Type: application/json; charset=utf-8
+/keys/*
+  Content-Type: application/json; charset=utf-8
+/errors/*
+  Content-Type: application/json; charset=utf-8
+/terms.json
+  Content-Type: application/json; charset=utf-8
+/mcp-tools.json
+  Content-Type: application/json; charset=utf-8
