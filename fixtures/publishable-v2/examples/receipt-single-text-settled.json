@@ -1,0 +1,55 @@
+{
+  "protocol": "cmp.protocol.v0.1",
+  "receiptId": "01996c2e-7a11-7000-a000-0000000000ee",
+  "receiptType": "settlement",
+  "tableId": "01996c2e-7a11-7000-a000-000000000020",
+  "mechanism": "single_text",
+  "mechanismParams": {
+    "proposalHash": "sha256:488b7537fcca4de86de9609c83c037be19de720f4e86f2ddc1fffdd9b9e58d71"
+  },
+  "outcome": "settled",
+  "reasonCode": "CMP_SETTLED",
+  "commitments": {
+    "A": "sha256:1826fe7e84197e80d1d30dd3aa43864a908e07d438e0ffc90a2d6265b794327c",
+    "B": "sha256:da1d788df8ec447b04741c090565a475efa7c8437daf429f903b79c71c5c0775"
+  },
+  "result": {
+    "kind": "text",
+    "proposalHash": "sha256:488b7537fcca4de86de9609c83c037be19de720f4e86f2ddc1fffdd9b9e58d71",
+    "proposalText": "Rate USD 85.00 per hour, 10 hours, two revision rounds, delivery in 7 days.",
+    "votes": {
+      "A": "accept",
+      "B": "accept"
+    }
+  },
+  "subject": "Single-text mediation of rate and scope",
+  "openedAt": "2026-09-19T18:00:00.000Z",
+  "deadline": "2026-09-19T19:00:00.000Z",
+  "issuedAt": "2026-09-19T18:11:00.500Z",
+  "settlementHooks": null,
+  "privacy": {
+    "reservationsIncluded": false,
+    "utilitiesIncluded": false,
+    "noncesIncluded": false
+  },
+  "verification": {
+    "alg": "ed25519-jcs-v1",
+    "keyId": "cmp-preview-demo-ed25519-3",
+    "publicKey": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "BMXfBL2NBmrfDwx3sZJs397S5LCfPSIfAt52MINxBLY"
+    },
+    "publicKeyHex": "04c5df04bd8d066adf0f0c77b1926cdfded2e4b09f3d221f02de7630837104b6",
+    "signature": "ed25519:4HtD_sQC7XDjyk8dJ5c8Vn4Hap6K8gBMsXzHISWCBwuTDOwNzydicUuzMuFSGUWtnM40r3sbqJtEmwkrRFeJDg",
+    "signedOver": "jcs(receipt minus verification)",
+    "preview": true,
+    "productionTrusted": false
+  },
+  "limitations": [
+    "Myerson–Satterthwaite (1983): no bilateral-trade mechanism is simultaneously ex-post efficient, incentive-compatible, individually rational, and budget-balanced under private information. Compromisly applies a named mechanism to committed, announced constraints. It does not reveal or certify true reservations."
+  ],
+  "capabilityTier": "demo",
+  "reputationEligible": false,
+  "verificationMode": "demo_signed"
+}

@@ -1,0 +1,10 @@
+{
+  "keyId": "cmp-preview-demo-ed25519-3",
+  "kty": "OKP",
+  "crv": "Ed25519",
+  "x": "BMXfBL2NBmrfDwx3sZJs397S5LCfPSIfAt52MINxBLY",
+  "publicKeyHex": "04c5df04bd8d066adf0f0c77b1926cdfded2e4b09f3d221f02de7630837104b6",
+  "note": "Preview demo public key only. Private seed is not published and MUST NOT be requested or transferred. Signatures are demonstrable, not production-trusted.",
+  "replacesKeyId": "cmp-preview-demo-ed25519-2",
+  "rotationReason": "HOY-323 corrected the 65-hex k-DA party-B nonce. commitment B is in the signed receipt body, so the k-DA settled receipt was re-signed. Key-2 private seed is not recoverable from published material. Protocol §7.2: rotate demo key and bump example filenames. All eight receipts signed with this key so Alien ships one /keys/preview-demo.json."
+}

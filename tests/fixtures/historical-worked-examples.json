@@ -1,0 +1,524 @@
+{
+  "protocol": "cmp.protocol.v0.1",
+  "demoKey": {
+    "keyId": "cmp-preview-demo-ed25519-1",
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "D-nRXX0rwxJBkvgbRW2W_BDPrJEN3QZuRH5Kg3hcuAs",
+    "publicKeyHex": "0fe9d15d7d2bc3124192f81b456d96fc10cfac910ddd066e447e4a83785cb80b",
+    "note": "Preview demo public key only. Private seed is not published. Signatures are demonstrable, not production-trusted."
+  },
+  "jcsProfile": "RFC 8785; no IEEE floats; money as decimal strings; timestamps RFC3339 UTC with millisecond Z",
+  "commitAlg": "sha256-jcs-v1",
+  "sigAlg": "ed25519-jcs-v1",
+  "kDoubleAuction": {
+    "commitPreimageA_jcs": "{\"blindingNonce\":\"4f8c1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7\",\"envelope\":{\"issue\":{\"currency\":\"USD\",\"kind\":\"unit_price\",\"scale\":2,\"unit\":\"USD_per_hour\"},\"quantity\":{\"max\":1,\"min\":1},\"reservation\":{\"amount\":\"95.00\"},\"role\":\"buyer\"},\"mechanism\":\"k_double_auction\",\"mechanismParams\":{\"k\":\"0.5\"},\"partyId\":\"A\",\"protocol\":\"cmp.protocol.v0.1\",\"tableId\":\"01996c2e-7a11-7000-a000-000000000001\"}",
+    "commitPreimageB_jcs": "{\"blindingNonce\":\"91e0d1c2b3a495867564738291a0b1c2d3e4f5061728394a5b6c7d8e9f0011234\",\"envelope\":{\"issue\":{\"currency\":\"USD\",\"kind\":\"unit_price\",\"scale\":2,\"unit\":\"USD_per_hour\"},\"quantity\":{\"max\":1,\"min\":1},\"reservation\":{\"amount\":\"70.00\"},\"role\":\"seller\"},\"mechanism\":\"k_double_auction\",\"mechanismParams\":{\"k\":\"0.5\"},\"partyId\":\"B\",\"protocol\":\"cmp.protocol.v0.1\",\"tableId\":\"01996c2e-7a11-7000-a000-000000000001\"}",
+    "commitmentA": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+    "commitmentB": "sha256:db6c9e376489e98cadbb24c0286eb0f2e793be56a6c6375fd8b5242c034df22e",
+    "commitA": {
+      "protocol": "cmp.protocol.v0.1",
+      "tableId": "01996c2e-7a11-7000-a000-000000000001",
+      "partyId": "A",
+      "mechanism": "k_double_auction",
+      "commitAlg": "sha256-jcs-v1",
+      "commitment": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+      "committedAt": "2026-09-19T18:05:00.000Z",
+      "expiresAt": "2026-09-19T19:00:00.000Z"
+    },
+    "commitB": {
+      "protocol": "cmp.protocol.v0.1",
+      "tableId": "01996c2e-7a11-7000-a000-000000000001",
+      "partyId": "B",
+      "mechanism": "k_double_auction",
+      "commitAlg": "sha256-jcs-v1",
+      "commitment": "sha256:db6c9e376489e98cadbb24c0286eb0f2e793be56a6c6375fd8b5242c034df22e",
+      "committedAt": "2026-09-19T18:06:00.000Z",
+      "expiresAt": "2026-09-19T19:00:00.000Z"
+    },
+    "revealA": {
+      "envelope": {
+        "role": "buyer",
+        "issue": {
+          "kind": "unit_price",
+          "unit": "USD_per_hour",
+          "currency": "USD",
+          "scale": 2
+        },
+        "reservation": {
+          "amount": "95.00"
+        },
+        "quantity": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "blindingNonce": "4f8c1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7"
+    },
+    "revealB": {
+      "envelope": {
+        "role": "seller",
+        "issue": {
+          "kind": "unit_price",
+          "unit": "USD_per_hour",
+          "currency": "USD",
+          "scale": 2
+        },
+        "reservation": {
+          "amount": "70.00"
+        },
+        "quantity": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "blindingNonce": "91e0d1c2b3a495867564738291a0b1c2d3e4f5061728394a5b6c7d8e9f0011234"
+    },
+    "receipt": {
+      "protocol": "cmp.protocol.v0.1",
+      "receiptId": "01996c2e-7a11-7000-a000-0000000000aa",
+      "receiptType": "settlement",
+      "tableId": "01996c2e-7a11-7000-a000-000000000001",
+      "mechanism": "k_double_auction",
+      "mechanismParams": {
+        "k": "0.5"
+      },
+      "outcome": "settled",
+      "reasonCode": "CMP_SETTLED",
+      "commitments": {
+        "A": "sha256:6f824372799251715ae4ecd0d16f0e9628910b8befc93cdf63ce648c612fdc7b",
+        "B": "sha256:db6c9e376489e98cadbb24c0286eb0f2e793be56a6c6375fd8b5242c034df22e"
+      },
+      "result": {
+        "kind": "unit_price",
+        "currency": "USD",
+        "scale": 2,
+        "price": "82.50",
+        "unit": "USD_per_hour",
+        "quantity": 1,
+        "buyerPartyId": "A",
+        "sellerPartyId": "B"
+      },
+      "subject": "Upwork-style hourly rate for landing-page implementation",
+      "openedAt": "2026-09-19T18:00:00.000Z",
+      "deadline": "2026-09-19T19:00:00.000Z",
+      "issuedAt": "2026-09-19T18:11:00.500Z",
+      "settlementHooks": null,
+      "privacy": {
+        "reservationsIncluded": false,
+        "utilitiesIncluded": false,
+        "noncesIncluded": false
+      },
+      "verification": {
+        "alg": "ed25519-jcs-v1",
+        "keyId": "cmp-preview-demo-ed25519-1",
+        "publicKey": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "D-nRXX0rwxJBkvgbRW2W_BDPrJEN3QZuRH5Kg3hcuAs"
+        },
+        "publicKeyHex": "0fe9d15d7d2bc3124192f81b456d96fc10cfac910ddd066e447e4a83785cb80b",
+        "signature": "ed25519:zn-uEF-jb4MlKZHdouQSqaLY7VtfUUfLLJvSoahwebDU6oJt9Z8LfjNXZUWR4Sl1Jy2b9uwQsQx6vL4rRFZnCw",
+        "signedOver": "jcs(receipt minus verification)",
+        "preview": true,
+        "productionTrusted": false
+      }
+    }
+  },
+  "noDeal": {
+    "commitmentA": "sha256:94e51d8efc8812e047149ec8669e80bd88d71faad9206225fe982f4b1cf09c60",
+    "commitmentB": "sha256:470293f06603944069d01d679a886eeb979e0fcb1d42300d2c71700e569220e1",
+    "receipt": {
+      "protocol": "cmp.protocol.v0.1",
+      "receiptId": "01996c2e-7a11-7000-a000-0000000000bb",
+      "receiptType": "no_deal",
+      "tableId": "01996c2e-7a11-7000-a000-000000000002",
+      "mechanism": "k_double_auction",
+      "mechanismParams": {
+        "k": "0.5"
+      },
+      "outcome": "no_deal",
+      "reasonCode": "CMP_NO_OVERLAP",
+      "commitments": {
+        "A": "sha256:94e51d8efc8812e047149ec8669e80bd88d71faad9206225fe982f4b1cf09c60",
+        "B": "sha256:470293f06603944069d01d679a886eeb979e0fcb1d42300d2c71700e569220e1"
+      },
+      "result": null,
+      "subject": "Upwork-style hourly rate for landing-page implementation",
+      "openedAt": "2026-09-19T18:00:00.000Z",
+      "deadline": "2026-09-19T19:00:00.000Z",
+      "issuedAt": "2026-09-19T18:11:00.500Z",
+      "settlementHooks": null,
+      "privacy": {
+        "reservationsIncluded": false,
+        "utilitiesIncluded": false,
+        "noncesIncluded": false,
+        "gapNotDisclosed": true
+      },
+      "verification": {
+        "alg": "ed25519-jcs-v1",
+        "keyId": "cmp-preview-demo-ed25519-1",
+        "publicKey": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "D-nRXX0rwxJBkvgbRW2W_BDPrJEN3QZuRH5Kg3hcuAs"
+        },
+        "publicKeyHex": "0fe9d15d7d2bc3124192f81b456d96fc10cfac910ddd066e447e4a83785cb80b",
+        "signature": "ed25519:PO019G1xGQwjG5KL4J1m1MVvKe5L5qzoKDxUieHKx5IRkrSR7_zIZL20jgrZeO-d8V7HSlfOgGv2kFn9LeL7BQ",
+        "signedOver": "jcs(receipt minus verification)",
+        "preview": true,
+        "productionTrusted": false
+      }
+    }
+  },
+  "expiredCommitWindow": {
+    "commitmentA": "sha256:f0c3f80f8c9fe40fd40a7d3459db4a1e2a5082ad67d83f6578512786f1860c20",
+    "receipt": {
+      "protocol": "cmp.protocol.v0.1",
+      "receiptId": "01996c2e-7a11-7000-a000-0000000000cc",
+      "receiptType": "no_deal",
+      "tableId": "01996c2e-7a11-7000-a000-000000000003",
+      "mechanism": "k_double_auction",
+      "mechanismParams": {
+        "k": "0.5"
+      },
+      "outcome": "expired",
+      "reasonCode": "CMP_EXPIRED_COMMIT_WINDOW",
+      "commitments": {
+        "A": "sha256:f0c3f80f8c9fe40fd40a7d3459db4a1e2a5082ad67d83f6578512786f1860c20",
+        "B": null
+      },
+      "result": null,
+      "subject": "Upwork-style hourly rate for landing-page implementation",
+      "openedAt": "2026-09-19T18:00:00.000Z",
+      "deadline": "2026-09-19T19:00:00.000Z",
+      "issuedAt": "2026-09-19T19:00:00.000Z",
+      "settlementHooks": null,
+      "privacy": {
+        "reservationsIncluded": false,
+        "utilitiesIncluded": false,
+        "noncesIncluded": false,
+        "unrevealedCommitmentsPreserved": true
+      },
+      "verification": {
+        "alg": "ed25519-jcs-v1",
+        "keyId": "cmp-preview-demo-ed25519-1",
+        "publicKey": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "D-nRXX0rwxJBkvgbRW2W_BDPrJEN3QZuRH5Kg3hcuAs"
+        },
+        "publicKeyHex": "0fe9d15d7d2bc3124192f81b456d96fc10cfac910ddd066e447e4a83785cb80b",
+        "signature": "ed25519:AMOjTjl2yrQm29aSy_iI6_vQ87kkrsi3stIkZSRJshZfCNjx167sIXATZKe5vItel8_WoPhYTMUjmL8l0mMhBg",
+        "signedOver": "jcs(receipt minus verification)",
+        "preview": true,
+        "productionTrusted": false
+      }
+    }
+  },
+  "nashBargaining": {
+    "commitmentA": "sha256:4d3c162e068d7245bd98ad750b5dd4841428c4e6339e7ab7c34d2953688594a0",
+    "commitmentB": "sha256:f47c915a04b2aec3fea907640805147f42fc9e07def62505a37f0dc9f8dc4a95",
+    "envelopeA": {
+      "packages": [
+        {
+          "id": "pkg_standard",
+          "assignment": {
+            "rate": "80.00",
+            "revisions": 2,
+            "deliveryDays": 7
+          },
+          "declaredUtility": 7200
+        },
+        {
+          "id": "pkg_rush",
+          "assignment": {
+            "rate": "110.00",
+            "revisions": 1,
+            "deliveryDays": 3
+          },
+          "declaredUtility": 4000
+        }
+      ],
+      "disagreementUtility": 0
+    },
+    "envelopeB": {
+      "packages": [
+        {
+          "id": "pkg_standard",
+          "assignment": {
+            "rate": "80.00",
+            "revisions": 2,
+            "deliveryDays": 7
+          },
+          "declaredUtility": 6100
+        },
+        {
+          "id": "pkg_rush",
+          "assignment": {
+            "rate": "110.00",
+            "revisions": 1,
+            "deliveryDays": 3
+          },
+          "declaredUtility": 8000
+        }
+      ],
+      "disagreementUtility": 0
+    },
+    "nashProducts": {
+      "pkg_standard": 43920000,
+      "pkg_rush": 32000000
+    },
+    "receipt": {
+      "protocol": "cmp.protocol.v0.1",
+      "receiptId": "01996c2e-7a11-7000-a000-0000000000dd",
+      "receiptType": "settlement",
+      "tableId": "01996c2e-7a11-7000-a000-000000000010",
+      "mechanism": "nash_bargaining",
+      "mechanismParams": {
+        "utilityScale": 10000
+      },
+      "outcome": "settled",
+      "reasonCode": "CMP_SETTLED",
+      "commitments": {
+        "A": "sha256:4d3c162e068d7245bd98ad750b5dd4841428c4e6339e7ab7c34d2953688594a0",
+        "B": "sha256:f47c915a04b2aec3fea907640805147f42fc9e07def62505a37f0dc9f8dc4a95"
+      },
+      "result": {
+        "kind": "package",
+        "packageId": "pkg_standard",
+        "assignment": {
+          "rate": "80.00",
+          "revisions": 2,
+          "deliveryDays": 7
+        }
+      },
+      "subject": "Multi-issue freelance package",
+      "openedAt": "2026-09-19T18:00:00.000Z",
+      "deadline": "2026-09-19T19:00:00.000Z",
+      "issuedAt": "2026-09-19T18:11:00.500Z",
+      "settlementHooks": null,
+      "privacy": {
+        "reservationsIncluded": false,
+        "utilitiesIncluded": false,
+        "noncesIncluded": false
+      },
+      "verification": {
+        "alg": "ed25519-jcs-v1",
+        "keyId": "cmp-preview-demo-ed25519-1",
+        "publicKey": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "D-nRXX0rwxJBkvgbRW2W_BDPrJEN3QZuRH5Kg3hcuAs"
+        },
+        "publicKeyHex": "0fe9d15d7d2bc3124192f81b456d96fc10cfac910ddd066e447e4a83785cb80b",
+        "signature": "ed25519:B9C9ilSBGREJ304uXxksn23pNgk80Xo6Qd_wBcqnzl1gZ9zZhGmGJn64xxdBm2cQi09CQBAIQt109Y3WGoIiAA",
+        "signedOver": "jcs(receipt minus verification)",
+        "preview": true,
+        "productionTrusted": false
+      }
+    }
+  },
+  "singleText": {
+    "proposalHash": "sha256:488b7537fcca4de86de9609c83c037be19de720f4e86f2ddc1fffdd9b9e58d71",
+    "proposalText": "Rate USD 85.00 per hour, 10 hours, two revision rounds, delivery in 7 days.",
+    "commitmentA": "sha256:1826fe7e84197e80d1d30dd3aa43864a908e07d438e0ffc90a2d6265b794327c",
+    "commitmentB": "sha256:da1d788df8ec447b04741c090565a475efa7c8437daf429f903b79c71c5c0775",
+    "receipt": {
+      "protocol": "cmp.protocol.v0.1",
+      "receiptId": "01996c2e-7a11-7000-a000-0000000000ee",
+      "receiptType": "settlement",
+      "tableId": "01996c2e-7a11-7000-a000-000000000020",
+      "mechanism": "single_text",
+      "mechanismParams": {
+        "proposalHash": "sha256:488b7537fcca4de86de9609c83c037be19de720f4e86f2ddc1fffdd9b9e58d71"
+      },
+      "outcome": "settled",
+      "reasonCode": "CMP_SETTLED",
+      "commitments": {
+        "A": "sha256:1826fe7e84197e80d1d30dd3aa43864a908e07d438e0ffc90a2d6265b794327c",
+        "B": "sha256:da1d788df8ec447b04741c090565a475efa7c8437daf429f903b79c71c5c0775"
+      },
+      "result": {
+        "kind": "text",
+        "proposalHash": "sha256:488b7537fcca4de86de9609c83c037be19de720f4e86f2ddc1fffdd9b9e58d71",
+        "proposalText": "Rate USD 85.00 per hour, 10 hours, two revision rounds, delivery in 7 days.",
+        "votes": {
+          "A": "accept",
+          "B": "accept"
+        }
+      },
+      "subject": "Single-text mediation of rate and scope",
+      "openedAt": "2026-09-19T18:00:00.000Z",
+      "deadline": "2026-09-19T19:00:00.000Z",
+      "issuedAt": "2026-09-19T18:11:00.500Z",
+      "settlementHooks": null,
+      "privacy": {
+        "reservationsIncluded": false,
+        "utilitiesIncluded": false,
+        "noncesIncluded": false
+      },
+      "verification": {
+        "alg": "ed25519-jcs-v1",
+        "keyId": "cmp-preview-demo-ed25519-1",
+        "publicKey": {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "D-nRXX0rwxJBkvgbRW2W_BDPrJEN3QZuRH5Kg3hcuAs"
+        },
+        "publicKeyHex": "0fe9d15d7d2bc3124192f81b456d96fc10cfac910ddd066e447e4a83785cb80b",
+        "signature": "ed25519:IPsuSE6QM4VBsnUbanDbFY6ShLcaskG-spJpWkRTCQTdoxDNb_cofa5zf--gLlfrX4vcKMNT2AXX9_q4CqKuDQ",
+        "signedOver": "jcs(receipt minus verification)",
+        "preview": true,
+        "productionTrusted": false
+      }
+    }
+  },
+  "reasonCodes": [
+    {
+      "code": "CMP_SETTLED",
+      "http": 200,
+      "when": "Both reveals valid and mechanism produced a deal"
+    },
+    {
+      "code": "CMP_NO_OVERLAP",
+      "http": 200,
+      "when": "Valid reveals, no individually rational trade/package"
+    },
+    {
+      "code": "CMP_TEXT_REJECTED",
+      "http": 200,
+      "when": "Single-text: at least one reject vote"
+    },
+    {
+      "code": "CMP_EXPIRED_COMMIT_WINDOW",
+      "http": 200,
+      "when": "Deadline hit before both commitments"
+    },
+    {
+      "code": "CMP_EXPIRED_REVEAL_WINDOW",
+      "http": 200,
+      "when": "Deadline hit after seal before both reveals"
+    },
+    {
+      "code": "CMP_WITHDRAWN",
+      "http": 200,
+      "when": "Permitted withdrawal before seal"
+    },
+    {
+      "code": "CMP_ABORTED_PROTOCOL",
+      "http": 200,
+      "when": "Detectable protocol violation; no deal"
+    },
+    {
+      "code": "CMP_OK",
+      "http": 200,
+      "when": "Non-receipt success (status, verify valid)"
+    },
+    {
+      "code": "CMP_TABLE_NOT_FOUND",
+      "http": 404,
+      "when": "Unknown tableId"
+    },
+    {
+      "code": "CMP_RECEIPT_NOT_FOUND",
+      "http": 404,
+      "when": "Unknown receiptId"
+    },
+    {
+      "code": "CMP_INVALID_STATE",
+      "http": 409,
+      "when": "Operation not legal in current state"
+    },
+    {
+      "code": "CMP_COMMIT_WINDOW_CLOSED",
+      "http": 409,
+      "when": "Commit after window"
+    },
+    {
+      "code": "CMP_REVEAL_WINDOW_CLOSED",
+      "http": 409,
+      "when": "Reveal after window"
+    },
+    {
+      "code": "CMP_ALREADY_COMMITTED",
+      "http": 409,
+      "when": "Party already committed a different hash without idempotent replay"
+    },
+    {
+      "code": "CMP_COMMITMENT_MISMATCH",
+      "http": 422,
+      "when": "Reveal preimage does not rehash to commitment"
+    },
+    {
+      "code": "CMP_ENVELOPE_SCHEMA",
+      "http": 422,
+      "when": "Envelope fails schema or mechanism constraints"
+    },
+    {
+      "code": "CMP_ROLE_MISMATCH",
+      "http": 422,
+      "when": "Buyer/seller roles collide or missing"
+    },
+    {
+      "code": "CMP_UNSUPPORTED_VERSION",
+      "http": 422,
+      "when": "protocol field not cmp.protocol.v0.1"
+    },
+    {
+      "code": "CMP_PAYLOAD_TOO_LARGE",
+      "http": 413,
+      "when": "Over size limits"
+    },
+    {
+      "code": "CMP_UNTRUSTED_TEXT_REJECTED",
+      "http": 422,
+      "when": "Counterpart text failed isolation checks"
+    },
+    {
+      "code": "CMP_IDEM_REUSE",
+      "http": 409,
+      "when": "Idempotency-Key reused with different body"
+    },
+    {
+      "code": "CMP_REPLAY",
+      "http": 409,
+      "when": "Stale/replayed request id or nonce"
+    },
+    {
+      "code": "CMP_UNAUTHORIZED",
+      "http": 401,
+      "when": "Missing/invalid credentials"
+    },
+    {
+      "code": "CMP_SCOPE_DENIED",
+      "http": 403,
+      "when": "Token lacks required scope"
+    },
+    {
+      "code": "CMP_PRINCIPAL_MISMATCH",
+      "http": 403,
+      "when": "Delegate not acting for this party"
+    },
+    {
+      "code": "CMP_KEY_UNKNOWN",
+      "http": 422,
+      "when": "Receipt keyId not in preview/production key set"
+    },
+    {
+      "code": "CMP_SIG_INVALID",
+      "http": 422,
+      "when": "Signature failed"
+    },
+    {
+      "code": "CMP_NOT_IMPLEMENTED_LIVE",
+      "http": 501,
+      "when": "Preview stub; live engine not offered"
+    },
+    {
+      "code": "CMP_PREVIEW_ONLY",
+      "http": 400,
+      "when": "Caller asked for a production guarantee the preview cannot give"
+    }
+  ]
+}

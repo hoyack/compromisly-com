@@ -1,0 +1,167 @@
+{
+  "issue": "HOY-296",
+  "approvalIssue": "HOY-311",
+  "approvalCommentId": "95b324e9-8e14-4a95-abba-0dba8da34ceb",
+  "approvalRevisionId": "a1dbc9aa-aa67-4404-960e-a491a018aba7",
+  "scope": "CMO-approved web derivatives prepared, not yet integrated or deployed. All originals and provider jobs remain immutable/non-replayable.",
+  "processing": {
+    "pillowVersion": "12.3.0",
+    "format": "WEBP",
+    "quality": 84,
+    "method": 6,
+    "resampling": "LANCZOS",
+    "retouch": false,
+    "sourceMetadataPublished": false
+  },
+  "sources": {
+    "hero": {
+      "candidate": "compromisly-basalt-cobbles-b",
+      "attachmentId": "24e3e325-5222-426b-b453-a3182af86ae0",
+      "sha256": "b7e4f979b307eb0cf98986c7bc939c7cab532a5ac5d4f969eb12e3da8a70217e",
+      "alt": "Two closed unmarked volumes facing a blank center.",
+      "usage": "Hero on / only. Retain both cobbles and the empty slit."
+    },
+    "og": {
+      "candidate": "compromisly-thin-card-a",
+      "attachmentId": "c5c14cda-896a-45d9-ad16-c209dca76570",
+      "sha256": "0df3b5731adba221ea016f18555c4775aee315eb04566a6d4e2201b7feaba769",
+      "alt": "A blank slip beside two small abstract geometric tokens.",
+      "usage": "OG/social only. Retain card and both detached dashes."
+    },
+    "no-deal": {
+      "candidate": "compromisly-settlement-lattice-b",
+      "attachmentId": "71c86ce3-54a2-470f-99ad-840a752dd211",
+      "sha256": "6e01bc8d43cff45c5eecf52f55d0d36353fc8b5544752043bab046ef755ec77c",
+      "alt": "Two lattices stopped at a clear unlit gap.",
+      "usage": "No-deal explainer only. Not hero, OG, or proof. Retain both lattices and unlit gap on mobile."
+    }
+  },
+  "derivatives": [
+    {
+      "slot": "hero",
+      "path": "assets/a2a/hero-480.webp",
+      "width": 480,
+      "height": 270,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 4826,
+      "sha256": "1e0f9f57924c0703dbf2f87601cd4600da8492d20e6d3f891a3e32b445aef9b8"
+    },
+    {
+      "slot": "hero",
+      "path": "assets/a2a/hero-768.webp",
+      "width": 768,
+      "height": 432,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 13194,
+      "sha256": "6932c403e19c8b9f3ba5d6a699a2c19a850837fbfbaabfb477e208d246cc6a02"
+    },
+    {
+      "slot": "hero",
+      "path": "assets/a2a/hero-1024.webp",
+      "width": 1024,
+      "height": 576,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 23414,
+      "sha256": "afd2e7c202bcf5c5bec76f6c97a76935b5e287890cf0b197826198ef66619d81"
+    },
+    {
+      "slot": "og",
+      "path": "assets/a2a/og-480.webp",
+      "width": 480,
+      "height": 270,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 640,
+      "sha256": "83a5b182b4ca1a74e6d4bf2344011d971de92dd9f11bbd40f400d768dbdae9d3"
+    },
+    {
+      "slot": "og",
+      "path": "assets/a2a/og-768.webp",
+      "width": 768,
+      "height": 432,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 1398,
+      "sha256": "2282f4abb72fc2797f93a5c7bb48149d45a35f757ce7abe9696c019829aee001"
+    },
+    {
+      "slot": "og",
+      "path": "assets/a2a/og-1024.webp",
+      "width": 1024,
+      "height": 576,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 2158,
+      "sha256": "b9b0155cf644b39aa51be39cd6570eb0ac4a7301bc09d9ef51c0362f1a298664"
+    },
+    {
+      "slot": "no-deal",
+      "path": "assets/a2a/no-deal-480.webp",
+      "width": 480,
+      "height": 270,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 22342,
+      "sha256": "c339fda39099554dcbceae2cf4d5731543efaeaefb051782c22217c2efca74e8"
+    },
+    {
+      "slot": "no-deal",
+      "path": "assets/a2a/no-deal-768.webp",
+      "width": 768,
+      "height": 432,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 44298,
+      "sha256": "de4fb2afcb9f29df79e24bba1077008c767b701591b4090060de36ab38aa3c54"
+    },
+    {
+      "slot": "no-deal",
+      "path": "assets/a2a/no-deal-1024.webp",
+      "width": 1024,
+      "height": 576,
+      "crop": [
+        0,
+        0,
+        1024,
+        576
+      ],
+      "bytes": 66700,
+      "sha256": "d441126cfe11689cb4d5da7a523d497488c7bb29b3b26b7708ccfd8d7e21f2ef"
+    }
+  ]
+}

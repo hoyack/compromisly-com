@@ -1,0 +1,28 @@
+{
+  "name": "compromisly-com",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:draft && npm run test:contract",
+    "build:draft": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
+    "validate": "html-validate 'dist/**/*.html'",
+    "test": "node scripts/compile-validator.mjs && node --test tests/receipt-verifier.test.mjs tests/protocol-audit.test.mjs tests/schema-validation.test.mjs tests/ci-prerequisites.test.mjs",
+    "test:static": "node tests/a2a-static.test.mjs",
+    "test:browser": "node tests/a2a-browser.test.mjs",
+    "test:contract": "node --test tests/machine-artifacts.test.mjs tests/publishable-v2.test.mjs",
+    "test:assets": "python3 tests/approved_assets_test.py",
+    "test:all": "npm run build:draft && npm run validate && npm test && npm run test:assets && npm run test:static && npm run test:browser && npm run test:contract"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "^0.25.12",
+    "html-validate": "^10.4.0",
+    "playwright": "^1.55.0",
+    "yaml": "^2.9.1"
+  }
+}

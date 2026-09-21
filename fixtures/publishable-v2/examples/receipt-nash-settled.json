@@ -1,0 +1,55 @@
+{
+  "protocol": "cmp.protocol.v0.1",
+  "receiptId": "01996c2e-7a11-7000-a000-0000000000dd",
+  "receiptType": "settlement",
+  "tableId": "01996c2e-7a11-7000-a000-000000000010",
+  "mechanism": "nash_bargaining",
+  "mechanismParams": {
+    "utilityScale": 10000
+  },
+  "outcome": "settled",
+  "reasonCode": "CMP_SETTLED",
+  "commitments": {
+    "A": "sha256:4d3c162e068d7245bd98ad750b5dd4841428c4e6339e7ab7c34d2953688594a0",
+    "B": "sha256:f47c915a04b2aec3fea907640805147f42fc9e07def62505a37f0dc9f8dc4a95"
+  },
+  "result": {
+    "kind": "package",
+    "packageId": "pkg_standard",
+    "assignment": {
+      "rate": "80.00",
+      "revisions": 2,
+      "deliveryDays": 7
+    }
+  },
+  "subject": "Multi-issue freelance package",
+  "openedAt": "2026-09-19T18:00:00.000Z",
+  "deadline": "2026-09-19T19:00:00.000Z",
+  "issuedAt": "2026-09-19T18:11:00.500Z",
+  "settlementHooks": null,
+  "privacy": {
+    "reservationsIncluded": false,
+    "utilitiesIncluded": false,
+    "noncesIncluded": false
+  },
+  "verification": {
+    "alg": "ed25519-jcs-v1",
+    "keyId": "cmp-preview-demo-ed25519-3",
+    "publicKey": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "BMXfBL2NBmrfDwx3sZJs397S5LCfPSIfAt52MINxBLY"
+    },
+    "publicKeyHex": "04c5df04bd8d066adf0f0c77b1926cdfded2e4b09f3d221f02de7630837104b6",
+    "signature": "ed25519:SuK2WDPId82Zzm4gkiufNKrvkzUwV9znO6ZGvlmWDwwGPmp0Xxbh63rd8LA5zqpd_mBCxxqYxdr0EsOSwvnHBA",
+    "signedOver": "jcs(receipt minus verification)",
+    "preview": true,
+    "productionTrusted": false
+  },
+  "limitations": [
+    "Myerson–Satterthwaite (1983): no bilateral-trade mechanism is simultaneously ex-post efficient, incentive-compatible, individually rational, and budget-balanced under private information. Compromisly applies a named mechanism to committed, announced constraints. It does not reveal or certify true reservations."
+  ],
+  "capabilityTier": "demo",
+  "reputationEligible": false,
+  "verificationMode": "demo_signed"
+}

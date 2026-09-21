@@ -1,0 +1,1 @@
+{"extends":["html-validate:recommended"],"rules":{"no-inline-style":"off","prefer-native-element":"off","wcag/h63":"off","heading-level":"off"}}

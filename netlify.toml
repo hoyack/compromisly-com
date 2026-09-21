@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# This branch is non-production only. dist/_headers and dist/_redirects
+# carry policies into both git-based and immutable-artifact deployments.
+# Never deploy while the publishable-fixture contract gate fails.
