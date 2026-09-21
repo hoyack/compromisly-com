@@ -18,6 +18,9 @@ If the assigned hostname differs, rebuild the SAME source commit with `PREVIEW_O
 
 Prerequisites: Node 22+, Python 3 with Pillow, and Playwright Chromium. Pillow is used only for offline asset validation.
 
+    python3 -m venv .venv-test
+    . .venv-test/bin/activate
+    python -m pip install -r requirements-test.txt
     npm ci
     npx playwright install chromium
     npm run test:all

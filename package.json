@@ -7,7 +7,7 @@
     "build:draft": "node scripts/build.mjs",
     "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
     "validate": "html-validate 'dist/**/*.html'",
-    "test": "node scripts/compile-validator.mjs && node --test tests/receipt-verifier.test.mjs tests/protocol-audit.test.mjs tests/schema-validation.test.mjs",
+    "test": "node scripts/compile-validator.mjs && node --test tests/receipt-verifier.test.mjs tests/protocol-audit.test.mjs tests/schema-validation.test.mjs tests/ci-prerequisites.test.mjs",
     "test:static": "node tests/a2a-static.test.mjs",
     "test:browser": "node tests/a2a-browser.test.mjs",
     "test:contract": "node --test tests/machine-artifacts.test.mjs tests/publishable-v2.test.mjs",
