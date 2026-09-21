@@ -12,5 +12,7 @@ test('CI provisions the Python image validator before full acceptance', async ()
   const install = steps.findIndex(step => step.run === 'python -m pip install -r requirements-test.txt');
   assert.ok(setup >= 0 && setup < install && install < acceptance,
     'Python and Pillow must be explicitly installed before test:all');
+  assert.equal(steps[setup].with['cache-dependency-path'], 'requirements-test.txt',
+    'pip cache must use the non-default dependency manifest');
   assert.match(await readFile('requirements-test.txt', 'utf8'), /^Pillow==\d+\.\d+\.\d+$/m);
 });
